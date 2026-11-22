@@ -1,0 +1,53 @@
+package com.meray.doseia.presentation.jobs
+
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+
+@Composable
+internal fun JobsScreen(
+    modifier : Modifier,
+    customerId : String,
+    onBack: ()-> Unit,
+    viewModel : JobsViewModel = hiltViewModel()
+){
+    val jobsFlow = remember(  customerId, viewModel ){
+        viewModel.observeJobsForCustomer(customerId)
+    }
+        val jobs by jobsFlow.collectAsStateWithLifecycle(
+            initialValue = emptyList()
+        )
+    Column(
+        modifier = modifier.fillMaxSize()){
+            TextButton(
+                onClick = onBack,
+                modifier = modifier.padding(horizontal = 8.dp)
+            ) {
+                Text("Back")
+            }
+        LazyColumn(contentPadding = PaddingValues(16.dp)) {
+            items(jobs, key = {it.id}){job ->
+                Text(
+                    text = "${job.title} of customer $customerId",
+                    modifier = modifier.padding(8.dp)
+                )
+            }
+        }
+        }
+
+
+}
+

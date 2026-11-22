@@ -1,4 +1,4 @@
-package com.meray.doseia.customers
+package com.meray.doseia.presentation.customers
 
 import androidx.lifecycle.ViewModel
 import com.meray.core.data.repository.customer.CustomerRepository
