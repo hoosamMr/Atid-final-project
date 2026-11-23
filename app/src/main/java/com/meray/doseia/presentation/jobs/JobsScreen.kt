@@ -9,7 +9,6 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
@@ -20,34 +19,40 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 @Composable
 internal fun JobsScreen(
     modifier : Modifier,
-    customerId : String,
+
     onBack: ()-> Unit,
+    customerId : String?,
     viewModel : JobsViewModel = hiltViewModel()
-){
-    val jobsFlow = remember(  customerId, viewModel ){
-        viewModel.observeJobsForCustomer(customerId)
+) {
+
+    val jobsFlow =
+        if (customerId != null) remember(customerId, viewModel)
+        { viewModel.observeJobsForCustomer(customerId) }
+        else viewModel.observeAllJobs()
+
+    val jobs by jobsFlow.collectAsStateWithLifecycle(initialValue = emptyList())
+
+        Column(
+            modifier = modifier.fillMaxSize()
+        ) {
+           if (customerId != null){
+               TextButton(
+                   onClick = onBack,
+                   modifier = modifier.padding(horizontal = 8.dp)
+               ) {
+                   Text("Back")
+               }
+           }
+            LazyColumn(contentPadding = PaddingValues(16.dp)) {
+                items(jobs, key = { it.id }) { job ->
+                    Text(
+                        text = "${job.title} - ${job.customer.name}",
+                        modifier = modifier.padding(8.dp)
+                    )
+                }
+            }
+        }
+
+
     }
-        val jobs by jobsFlow.collectAsStateWithLifecycle(
-            initialValue = emptyList()
-        )
-    Column(
-        modifier = modifier.fillMaxSize()){
-            TextButton(
-                onClick = onBack,
-                modifier = modifier.padding(horizontal = 8.dp)
-            ) {
-                Text("Back")
-            }
-        LazyColumn(contentPadding = PaddingValues(16.dp)) {
-            items(jobs, key = {it.id}){job ->
-                Text(
-                    text = "${job.title} of customer $customerId",
-                    modifier = modifier.padding(8.dp)
-                )
-            }
-        }
-        }
-
-
-}
 

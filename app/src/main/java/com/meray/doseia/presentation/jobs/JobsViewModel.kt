@@ -13,7 +13,8 @@ class JobsViewModel @Inject constructor(
     private val repository : JobRepository
 ): ViewModel() {
    // val jobs = repository.observeJobs()
-   fun observeJobsForCustomer(customerId : String): Flow<List<Job>> = repository.observeJobs().map{
+   fun observeJobsForCustomer(customerId: String?): Flow<List<Job>> = repository.observeJobs().map{
        jobs -> jobs.filter { job -> job.customer.id == customerId }
      }
+    fun observeAllJobs() : Flow<List<Job>> = repository.observeJobs()
    }
