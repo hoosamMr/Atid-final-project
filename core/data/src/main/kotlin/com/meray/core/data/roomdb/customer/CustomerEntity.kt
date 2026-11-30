@@ -1,4 +1,4 @@
-package com.meray.core.data.room
+package com.meray.core.data.roomdb.customer
 
 import androidx.room.Entity
 import androidx.room.PrimaryKey
