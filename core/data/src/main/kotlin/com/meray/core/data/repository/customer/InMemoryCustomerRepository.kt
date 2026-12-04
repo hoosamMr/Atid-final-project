@@ -16,4 +16,7 @@ class InMemoryCustomerRepository : CustomerRepository {
     )
 
     override fun observeCustomer(): Flow<List<Customer>> = customer.asStateFlow()
+    override suspend fun addCustomer(name: String) {
+        TODO("Not yet implemented")
+    }
 }

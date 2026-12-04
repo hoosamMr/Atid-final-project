@@ -5,4 +5,5 @@ import kotlinx.coroutines.flow.Flow
 
 interface CustomerRepository {
     fun observeCustomer() : Flow<List<Customer>>
+    suspend fun addCustomer(name : String)
 }
