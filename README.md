@@ -1,2 +1,14 @@
 # Atid-final-project
-Native Android App of the practical software diploma 
+
+אפליקציית אנדרואיד נייטיב (Doseia), פרויקט הגמר של הדיפלומה המעשית בתוכנה.
+
+## מבנה
+
+| תיקייה | מה יש בה |
+|---|---|
+| `planning/` | תכנון: PRD, החלטות ארכיטקטורה (ADR), תבניות, ומפת "מה אני לא יודע" |
+| `processes/` | תהליכי עבודה: איך מתכננים, בונים, בודקים ומגישים שינוי |
+| `agents/` | סקילים, תוספים וסוכנים לעבודה עם Claude: מה מותקן, למה, ואיך כותבים סקיל |
+| `project/` | פרויקט Android Studio של Doseia (Gradle, מודולים, Firebase) |
+
+כדי לפתוח את האפליקציה ב־Android Studio, פותחים את התיקייה `project/` ולא את שורש הריפו.
